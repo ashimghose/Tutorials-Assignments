@@ -99,7 +99,7 @@ class LeadResource extends Resource
                 TextColumn::make('status')->badge()
                     ->formatStateUsing(fn (LeadStatus $state): string => $state->label())
                     ->color(fn (LeadStatus $state): string => $state->color()),
-                IconColumn::make('marketing_consent')->label('News OK')->boolean()->toggleable(isToggledHiddenByDefault: true),
+                IconColumn::make('marketing_consent')->label('News OK')->boolean()->toggleable(),
             ])
             ->filters([
                 SelectFilter::make('offering')->label('Section')->options(OfferingOptions::sections()),
