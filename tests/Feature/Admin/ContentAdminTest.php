@@ -128,7 +128,7 @@ test('CMS-3 the marketing list holds only people who agreed, and the download is
 
     Livewire::test(ListLeads::class)
         ->callAction('exportMarketingList')
-        ->assertFileDownloaded(contentType: 'text/csv');
+        ->assertFileDownloaded(contentType: 'text/csv; charset=UTF-8');
 
     expect(AuditLog::where('action', 'leads.marketing_export')->exists())->toBeTrue();
 });
