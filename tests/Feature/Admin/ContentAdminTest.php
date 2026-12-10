@@ -128,9 +128,21 @@ test('CMS-3 the marketing list holds only people who agreed, and the download is
 
     Livewire::test(ListLeads::class)
         ->callAction('exportMarketingList')
-        ->assertFileDownloaded(contentType: 'text/csv');
+        ->assertFileDownloaded(contentType: 'text/csv; charset=UTF-8');
 
     expect(AuditLog::where('action', 'leads.marketing_export')->exists())->toBeTrue();
+});
+
+test('CMS-3 with nobody agreed, the marketing download explains why instead of giving an empty file', function () {
+    Lead::factory()->count(5)->create(['marketing_consent' => false]);
+
+    Livewire::test(ListLeads::class)
+        ->assertActionHasLabel('exportMarketingList', 'Download marketing list (0)')
+        ->callAction('exportMarketingList')
+        ->assertNoFileDownloaded()
+        ->assertNotified('Nobody on the marketing list yet');
+
+    expect(AuditLog::where('action', 'leads.marketing_export')->exists())->toBeFalse();
 });
 
 test('MKT-5 the lead widgets render', function () {
